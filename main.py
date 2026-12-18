@@ -1,5 +1,4 @@
 import cv2
-import sys
 
 
 def goruntu_yukle(yol):
@@ -9,12 +8,15 @@ def goruntu_yukle(yol):
     return img
 
 
-def on_isleme(img):
+def gri_ve_esikle(img):
     gri = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     bulanik = cv2.GaussianBlur(gri, (5, 5), 0)
     _, ikili = cv2.threshold(bulanik, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-    return gri, ikili
+    return ikili
 
+import sys
+import cv2
+from on_isleme import goruntu_yukle, gri_ve_esikle
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -22,5 +24,5 @@ if __name__ == "__main__":
         sys.exit(1)
 
     img = goruntu_yukle(sys.argv[1])
-    gri, ikili = on_isleme(img)
+    ikili = gri_ve_esikle(img)
     cv2.imwrite("cikti_ikili.png", ikili)
