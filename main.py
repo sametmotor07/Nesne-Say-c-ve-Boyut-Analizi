@@ -1,6 +1,7 @@
 import sys
 import cv2
 from on_isleme import goruntu_yukle, gri_ve_esikle
+from analiz import temizle, konturlari_bul, alanlari_hesapla
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -8,4 +9,9 @@ if __name__ == "__main__":
         sys.exit(1)
 
     img = goruntu_yukle(sys.argv[1])
-    cv2.imwrite("cikti_ikili.png", gri_ve_esikle(img))
+    temiz = temizle(gri_ve_esikle(img))
+    konturlar = konturlari_bul(temiz)
+    print("Nesne sayısı:", len(konturlar))
+    for i, alan in enumerate(alanlari_hesapla(konturlar), start=1):
+        print(f"Nesne {i}: alan = {alan} piksel")
+    cv2.imwrite("cikti_temiz.png", temiz)    
