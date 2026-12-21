@@ -2,6 +2,7 @@ import sys
 import cv2
 from on_isleme import goruntu_yukle, gri_ve_esikle
 from analiz import temizle, konturlari_bul, alanlari_hesapla
+from gorsellestirme import isaretle
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -11,7 +12,8 @@ if __name__ == "__main__":
     img = goruntu_yukle(sys.argv[1])
     temiz = temizle(gri_ve_esikle(img))
     konturlar = konturlari_bul(temiz)
+    alanlar = alanlari_hesapla(konturlar)
     print("Nesne sayısı:", len(konturlar))
-    for i, alan in enumerate(alanlari_hesapla(konturlar), start=1):
+    for i, alan in enumerate(alanlar, start=1):
         print(f"Nesne {i}: alan = {alan} piksel")
-    cv2.imwrite("cikti_temiz.png", temiz)    
+    cv2.imwrite("sonuc.png", isaretle(img, konturlar))

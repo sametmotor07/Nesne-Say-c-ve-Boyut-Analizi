@@ -11,7 +11,8 @@ def temizle(ikili):
 
 def konturlari_bul(temiz):
     konturlar, _ = cv2.findContours(temiz, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    return [k for k in konturlar if cv2.contourArea(k) >= MIN_ALAN]
+    toplam = temiz.shape[0] * temiz.shape[1]
+    return [k for k in konturlar if MIN_ALAN <= cv2.contourArea(k) <= 0.5 * toplam]
 
 
 def alanlari_hesapla(konturlar):
